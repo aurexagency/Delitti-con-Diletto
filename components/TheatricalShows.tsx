@@ -38,8 +38,8 @@ export default function TheatricalShows() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, opacity: 0 }}
-            whileInView={{ opacity: 1, opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >

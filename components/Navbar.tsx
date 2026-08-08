@@ -34,7 +34,7 @@ const navVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
   },
 };
 
@@ -43,7 +43,7 @@ const linkVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.15 + i * 0.07, duration: 0.45, ease: "easeOut" },
+    transition: { delay: 0.15 + i * 0.07, duration: 0.45, ease: "easeOut" as const },
   }),
 };
 
@@ -186,7 +186,7 @@ export default function Navbar() {
       <motion.div
         initial={false}
         animate={menuOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
         className="overflow-hidden md:hidden bg-[#0C0A09]/95 backdrop-blur-md border-b border-[#2A2520]/60"
       >
         <ul className="flex flex-col px-6 py-4 gap-1" role="list">
