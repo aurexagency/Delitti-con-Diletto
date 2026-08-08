@@ -1,0 +1,148 @@
+/* ============================================================
+   DELITTI CON DILETTO — Global Styles
+   Stack: Tailwind CSS v4 + Next.js App Router
+   Palette: Theatrical Bordeaux & Luxury Gold ("Quiet Luxury")
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ── Custom Design Tokens (Tailwind v4) ──────────────────── */
+@theme inline {
+  /* Teatro Bordeaux (Rich Mahogany) - Il colore dell'eleganza teatrale */
+  --color-teatro-bordeaux-50: #fbe9ed;
+  --color-teatro-bordeaux-100: #f7d4dc;
+  --color-teatro-bordeaux-200: #f0a8b9;
+  --color-teatro-bordeaux-300: #e87d96;
+  --color-teatro-bordeaux-400: #e05273;
+  --color-teatro-bordeaux-500: #d92650;
+  --color-teatro-bordeaux-600: #ad1f40;
+  --color-teatro-bordeaux-700: #821730;
+  --color-teatro-bordeaux-800: #570f20;
+  --color-teatro-bordeaux-900: #2b0810;
+  --color-teatro-bordeaux-950: #390a15;
+  /* Sfondo principale */
+
+  /* Sangue Rosso (Burnt Tangerine) - Il colore del delitto e della passione */
+  --color-sangue-rosso-50: #fdeae7;
+  --color-sangue-rosso-100: #fcd6cf;
+  --color-sangue-rosso-200: #f8ada0;
+  --color-sangue-rosso-300: #f58470;
+  --color-sangue-rosso-400: #f25b40;
+  --color-sangue-rosso-500: #ee3211;
+  --color-sangue-rosso-600: #bf280d;
+  --color-sangue-rosso-700: #8f1e0a;
+  --color-sangue-rosso-800: #5f1407;
+  --color-sangue-rosso-900: #300a03;
+  --color-sangue-rosso-950: #210702;
+
+  /* Mistero Ciano (Electric Aqua) - Il colore dell'enigma e del mistero */
+  --color-mistero-ciano-50: #e8fbfc;
+  --color-mistero-ciano-100: #d1f7fa;
+  --color-mistero-ciano-200: #a3eff5;
+  --color-mistero-ciano-300: #75e8f0;
+  --color-mistero-ciano-400: #47e0eb;
+  --color-mistero-ciano-500: #19d8e6;
+  --color-mistero-ciano-600: #14adb8;
+  --color-mistero-ciano-700: #0f828a;
+  --color-mistero-ciano-800: #0a565c;
+  --color-mistero-ciano-900: #052b2e;
+  --color-mistero-ciano-950: #041e20;
+
+  /* Oro Lusso (Jasmine) - Il colore dei dettagli preziosi */
+  --color-oro-lusso-50: #fef8e6;
+  --color-oro-lusso-100: #fdf1ce;
+  --color-oro-lusso-200: #fbe49d;
+  --color-oro-lusso-300: #fad66b;
+  --color-oro-lusso-400: #f8c83a;
+  --color-oro-lusso-500: #f6bb09;
+  --color-oro-lusso-600: #c59507;
+  --color-oro-lusso-700: #947005;
+  --color-oro-lusso-800: #624b04;
+  --color-oro-lusso-900: #312502;
+  --color-oro-lusso-950: #221a01;
+
+  /* Typography */
+  --font-serif: var(--font-cinzel);
+  --font-sans: var(--font-poppins);
+
+  /* Spacing & Radius */
+  --radius-card: 0.5rem;
+}
+
+/* ── Base Reset & Global ─────────────────────────────────── */
+:root {
+  --background: #390a15;
+  --foreground: #fef8e6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-teatro-bordeaux-950);
+  color: var(--color-oro-lusso-50);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Selection ───────────────────────────────────────────── */
+::selection {
+  background-color: rgba(246, 187, 9, 0.2);
+  /* Oro Lusso 500 al 20% */
+  color: var(--color-oro-lusso-200);
+}
+
+/* ── Scrollbar (sottile, elegante) ───────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-teatro-bordeaux-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-teatro-bordeaux-800);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-oro-lusso-500);
+}
+
+/* ── Marquee — Rassegna Stampa ───────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 40s linear infinite;
+}
