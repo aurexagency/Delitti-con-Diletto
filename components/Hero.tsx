@@ -22,9 +22,9 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // Il testo iniziale svanisce rapidamente al primo scroll (0% → 15%)
-  const textOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 0.15], ["0%", "-15%"]);
+  // Il testo iniziale svanisce rapidamente sincronizzandosi con il frame 7 (7/89 * 0.8 ≈ 0.063)
+  const textOpacity = useTransform(scrollYProgress, [0, 0.063], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 0.063], ["0%", "-15%"]);
 
   // Calcolo per l'apparizione della firma:
   // L'animazione video ora si esaurisce quando scrollYProgress raggiunge 0.8
