@@ -22,9 +22,9 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // Il testo iniziale svanisce gradualmente durante la prima metà dello scroll
-  const textOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 0.25], ["0%", "-20%"]);
+  // Il testo iniziale svanisce rapidamente al primo scroll (0% → 15%)
+  const textOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 0.15], ["0%", "-15%"]);
 
   // Calcolo per l'apparizione della firma:
   // L'animazione video ora si esaurisce quando scrollYProgress raggiunge 0.8
@@ -148,19 +148,83 @@ export default function Hero() {
         {/* Overlay sfumato per migliorare la leggibilità del testo sul canvas */}
         <div className="absolute inset-0 z-0 bg-black/40 pointer-events-none" />
 
-        {/* Livello UI iniziale */}
+        {/* Livello UI iniziale — Text Overlay */}
         <motion.div
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pointer-events-none"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pointer-events-none gap-6"
           style={{ opacity: textOpacity, y: textY }}
         >
+          {/* H1 Principale */}
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-            className="font-serif text-6xl md:text-8xl lg:text-9xl font-light italic text-[#F5F0E8] leading-tight drop-shadow-xl text-center"
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+            className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-center leading-tight tracking-wide drop-shadow-2xl"
+            style={{
+              background: "linear-gradient(135deg, #c9a84c 0%, #f0d080 40%, #c9a84c 70%, #a07830 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              filter: "drop-shadow(0 2px 12px rgba(201,168,76,0.35))",
+            }}
           >
-            
+            Delitti Con Diletto
           </motion.h1>
+
+          {/* Divisore decorativo */}
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
+            className="w-24 h-px"
+            style={{ background: "linear-gradient(90deg, transparent, #c9a84c, transparent)" }}
+          />
+
+          {/* Sottotitolo */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.1, ease: "easeOut" }}
+            className="font-sans text-xs md:text-sm tracking-[0.45em] uppercase text-center"
+            style={{ color: "#d4b76a", letterSpacing: "0.45em" }}
+          >
+            Apri il Sipario
+          </motion.p>
+
+          {/* Indicatore Scroll con bounce */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.6, ease: "easeOut" }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          >
+            <span
+              className="font-sans text-[10px] tracking-[0.35em] uppercase"
+              style={{ color: "#a89060" }}
+            >
+              Scorri
+            </span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <svg
+                width="18"
+                height="24"
+                viewBox="0 0 18 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 2 L9 18 M3 13 L9 19 L15 13"
+                  stroke="#c9a84c"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </motion.div>
+          </motion.div>
         </motion.div>
 
         {/* Livello UI Scritta BEPPE CIRIANNI (Appare alla fine dell'animazione) */}
