@@ -361,11 +361,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let emailFrom: string;
 
   try {
-    soluzione    = envToArray("SOLUZIONE_DELITTO_DRAGONE");
-    keywords     = envToArray("KEYWORDS_DRAGONE");
-    urlCapitolo  = envString("URL_ULTIMO_CAPITOLO_DRAGONE");
+    soluzione = envToArray("SOLUZIONE_DELITTO_DRAGONE");
+    keywords = envToArray("KEYWORDS_DRAGONE");
+    urlCapitolo = envString("URL_ULTIMO_CAPITOLO_DRAGONE");
     codiceSconto = envString("CODICE_SCONTO_VITTORIA");
-    emailFrom    = envString("EMAIL_FROM");
+    emailFrom = envString("EMAIL_FROM");
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Errore ENV";
     console.error("[verifica-delitto] ENV error:", msg);
@@ -406,14 +406,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   /* ── 7. Invio email tramite Resend ── */
   try {
     const { error: resendError } = await resend.emails.send({
-      from:     emailFrom,
-      to:       [emailDestinatario],
-      subject:  emailPayload.subject,
-      html:     emailPayload.html,
+      from: emailFrom,
+      to: [emailDestinatario],
+      subject: emailPayload.subject,
+      html: emailPayload.html,
       // [MODIFICA] reply_to statico: le eventuali risposte del lettore
       // arrivano direttamente alla casella privata dell'autore,
       // senza esporre l'indirizzo mittente configurato via ENV.
-      reply_to: "delitticondiletto@gmail.com",
+      replyTo: "delitticondiletto@gmail.com",
     });
 
     if (resendError) {
@@ -435,9 +435,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       scenario,          // "ERRORE" | "SEMI_CORRETTA" | "PERFETTA"
       keywordsContate,   // utile per debug
       messaggio: {
-        ERRORE:       "Accusa sbagliata. Email inviata con il link all'ultimo capitolo.",
-        SEMI_CORRETTA:"Colpevoli corretti, dinamica povera. Email di congratulazioni parziali inviata.",
-        PERFETTA:     "Risposta perfetta! Email con codice sconto inviata.",
+        ERRORE: "Accusa sbagliata. Email inviata con il link all'ultimo capitolo.",
+        SEMI_CORRETTA: "Colpevoli corretti, dinamica povera. Email di congratulazioni parziali inviata.",
+        PERFETTA: "Risposta perfetta! Email con codice sconto inviata.",
       }[scenario],
     },
     { status: 200 }
