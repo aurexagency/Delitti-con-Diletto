@@ -11,21 +11,26 @@ const getImagePath = (index: number) => {
   return encodeURI(`/hero-frame 3/hero-frame 3_${paddedIndex}.webp`);
 };
 
+// Soglie di scroll per la scomparsa del testo, calcolate sullo stesso sistema del canvas
+// frame 6 → scrollFraction = (6/89) * 0.8 ≈ 0.0539
+// frame 7 → scrollFraction = (7/89) * 0.8 ≈ 0.0629
+const TEXT_FADE_START = (6 / 89) * 0.8;
+const TEXT_FADE_END   = (7 / 89) * 0.8;
+
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [images, setImages] = useState<HTMLImageElement[]>([]);
 
-  // Gestione dell'opacità e traslazione del testo tramite Framer Motion
+  // Opacità del text overlay, guidata dallo stesso getScrollFraction() del canvas
+  const [overlayOpacity, setOverlayOpacity] = useState(1);
+  const [overlayY, setOverlayY] = useState(0); // in px
+
+  // useScroll e useTransform rimangono solo per la firma Beppe (non per il testo iniziale)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
-
-  // Il testo resta completamente visibile fino al frame 6 e svanisce rapidamente tra il frame 6 e il 7
-  // Frame 6 ≈ 0.054, Frame 7 ≈ 0.063 (dello scroll complessivo)
-  const textOpacity = useTransform(scrollYProgress, [0.054, 0.063], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0.054, 0.063], ["0%", "-5%"]);
 
   // Calcolo per l'apparizione della firma:
   // L'animazione video ora si esaurisce quando scrollYProgress raggiunge 0.8
@@ -111,6 +116,16 @@ export default function Hero() {
       return Math.min(Math.max(fraction, 0), 1);
     };
 
+    // Calcola e aggiorna l'opacità del text overlay in sync con i frame
+    const updateTextOverlay = (scrollFraction: number) => {
+      const progress = Math.min(
+        1,
+        Math.max(0, (scrollFraction - TEXT_FADE_START) / (TEXT_FADE_END - TEXT_FADE_START))
+      );
+      setOverlayOpacity(1 - progress);
+      setOverlayY(-progress * 20); // -20px max
+    };
+
     const handleScroll = () => {
       requestAnimationFrame(() => {
         const scrollFraction = getScrollFraction();
@@ -121,10 +136,12 @@ export default function Hero() {
           Math.max(0, Math.floor(animationProgress * FRAME_COUNT))
         );
         drawImage(images[frameIndex]);
+        updateTextOverlay(scrollFraction);
       });
     };
 
     handleResize();
+    updateTextOverlay(getScrollFraction());
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -152,7 +169,7 @@ export default function Hero() {
         {/* Livello UI iniziale — Text Overlay */}
         <motion.div
           className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pointer-events-none gap-6"
-          style={{ opacity: textOpacity, y: textY }}
+          style={{ opacity: overlayOpacity, y: overlayY }}
         >
           {/* H1 Principale */}
           <motion.h1

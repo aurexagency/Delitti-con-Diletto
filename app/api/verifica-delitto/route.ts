@@ -406,10 +406,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   /* ── 7. Invio email tramite Resend ── */
   try {
     const { error: resendError } = await resend.emails.send({
-      from:    emailFrom,
-      to:      [emailDestinatario],
-      subject: emailPayload.subject,
-      html:    emailPayload.html,
+      from:     emailFrom,
+      to:       [emailDestinatario],
+      subject:  emailPayload.subject,
+      html:     emailPayload.html,
+      // [MODIFICA] reply_to statico: le eventuali risposte del lettore
+      // arrivano direttamente alla casella privata dell'autore,
+      // senza esporre l'indirizzo mittente configurato via ENV.
+      reply_to: "delitticondiletto@gmail.com",
     });
 
     if (resendError) {
