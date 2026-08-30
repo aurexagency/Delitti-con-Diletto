@@ -66,16 +66,20 @@ export default function ActiveBooks() {
                 </div>
 
                 {/* Dettagli Libro */}
-                <div className="space-y-2 px-4">
+                <div className="space-y-2 px-4 flex flex-col items-center">
                   <span className="font-sans text-xs tracking-wider text-oro-lusso-400/80 font-medium">
                     {book.year}
                   </span>
                   <h3 className="font-serif text-2xl font-light text-oro-lusso-100 leading-tight group-hover:text-oro-lusso-300 transition-colors duration-300">
                     {book.title}
                   </h3>
-                  <p className="font-sans text-sm text-teatro-bordeaux-100/75 font-light leading-relaxed whitespace-pre-line">
+                  <p className="font-sans text-sm text-teatro-bordeaux-100/75 font-light leading-relaxed whitespace-pre-line pb-2">
                     {book.description}
                   </p>
+                  
+                  <span className="inline-block mt-4 px-6 py-2.5 border border-oro-lusso-400/50 rounded-sm text-oro-lusso-300 font-sans text-xs tracking-[0.15em] uppercase group-hover:bg-oro-lusso-400/10 group-hover:border-oro-lusso-400 transition-all duration-300">
+                    Entra nel libro
+                  </span>
                 </div>
               </Link>
             </motion.div>

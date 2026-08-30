@@ -215,12 +215,37 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 1.6, ease: "easeOut" }}
             className="absolute bottom-24 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
           >
+            {/* Freccia su */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <svg
+                width="18"
+                height="24"
+                viewBox="0 0 18 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 22 L9 6 M3 11 L9 5 L15 11"
+                  stroke="#c9a84c"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </motion.div>
+
             <span
               className="font-sans text-[10px] tracking-[0.35em] uppercase"
               style={{ color: "#a89060" }}
             >
-              Scorri
+              Scroll
             </span>
+
+            {/* Freccia giù */}
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}

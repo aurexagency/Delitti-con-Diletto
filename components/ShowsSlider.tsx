@@ -24,7 +24,7 @@ export const SHOWS = [
   },
   {
     id: "s3",
-    title: "Delitto di Coppa",
+    title: "Delitto da coppa C",
     category: "Cena con Delitto",
     description: "",
     imageUrl: "/spettacoli/delitto di coppa.jpg"

@@ -366,7 +366,7 @@ function LockScreen({ onUnlocked }: LockScreenProps) {
               <span
                 className={`
                   absolute bottom-0 left-0 right-0 h-px transition-all duration-300
-                  ${isActive ? "bg-oro-lusso-400" : "bg-teatro-bordeaux-700/60"}
+                  ${isActive ? "bg-oro-lusso-400" : "bg-oro-lusso-700/40"}
                   ${i === currentIndex ? "bg-oro-lusso-500 shadow-[0_0_6px_rgba(246,187,9,0.5)]" : ""}
                 `}
               />
@@ -391,7 +391,7 @@ function LockScreen({ onUnlocked }: LockScreenProps) {
       />
 
       {/* Indicatore "clicca per digitare" */}
-      <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-teatro-bordeaux-700/50 italic select-none">
+      <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-oro-lusso-500/70 italic select-none">
         — digita il codice per aprire il lucchetto —
       </p>
     </motion.section>
@@ -502,7 +502,7 @@ function InvestigationForm() {
           </span>
         </p>
 
-        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-teatro-bordeaux-700/40 italic">
+        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-oro-lusso-500/70 italic">
           — il sipario è calato —
         </p>
       </motion.section>
@@ -639,7 +639,7 @@ function InvestigationForm() {
                 w-full bg-teatro-bordeaux-900/20 border border-teatro-bordeaux-800/60
                 rounded-sm px-6 py-5
                 font-sans text-sm text-teatro-bordeaux-100 leading-relaxed
-                placeholder:text-teatro-bordeaux-600/70 placeholder:italic
+                placeholder:text-oro-lusso-600/60 placeholder:italic
                 resize-none transition-all duration-300 ease-out
                 focus:outline-none focus:border-oro-lusso-600/50
                 focus:bg-teatro-bordeaux-900/30
@@ -687,7 +687,7 @@ function InvestigationForm() {
                   w-full bg-teatro-bordeaux-900/20 border border-teatro-bordeaux-800/60
                   rounded-sm px-6 py-4
                   font-sans text-sm text-teatro-bordeaux-100
-                  placeholder:text-teatro-bordeaux-600/50 placeholder:italic
+                  placeholder:text-oro-lusso-600/50 placeholder:italic
                   transition-all duration-300 ease-out
                   focus:outline-none focus:border-oro-lusso-600/50
                   focus:bg-teatro-bordeaux-900/30
@@ -720,7 +720,7 @@ function InvestigationForm() {
                   w-full bg-teatro-bordeaux-900/20 border border-teatro-bordeaux-800/60
                   rounded-sm px-6 py-4
                   font-sans text-sm text-teatro-bordeaux-100
-                  placeholder:text-teatro-bordeaux-600/50 placeholder:italic
+                  placeholder:text-oro-lusso-600/50 placeholder:italic
                   transition-all duration-300 ease-out
                   focus:outline-none focus:border-oro-lusso-600/50
                   focus:bg-teatro-bordeaux-900/30
@@ -743,7 +743,7 @@ function InvestigationForm() {
               font-serif text-sm tracking-[0.35em] uppercase
               rounded-sm transition-all duration-500 select-none
               ${isSubmitting || !emailDestinatario.trim()
-                ? "border border-teatro-bordeaux-700/40 text-teatro-bordeaux-600/40 bg-teatro-bordeaux-900/10 cursor-not-allowed opacity-60"
+                ? "border border-oro-lusso-700/40 text-oro-lusso-600/40 bg-teatro-bordeaux-900/10 cursor-not-allowed opacity-60"
                 : "border border-oro-lusso-600/50 text-oro-lusso-300 bg-teatro-bordeaux-900/20 cursor-pointer hover:bg-oro-lusso-600/10 hover:border-oro-lusso-500 hover:text-oro-lusso-200 hover:shadow-[0_0_30px_rgba(246,187,9,0.08)]"
               }
             `}
@@ -762,7 +762,7 @@ function InvestigationForm() {
           </button>
 
           {!emailDestinatario.trim() && (
-            <p className="font-sans text-xs text-teatro-bordeaux-700/60 tracking-[0.15em] uppercase italic">
+            <p className="font-sans text-xs text-oro-lusso-500/70 tracking-[0.15em] uppercase italic">
               — inserisci la tua email per procedere —
             </p>
           )}
