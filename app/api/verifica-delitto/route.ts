@@ -12,8 +12,8 @@ interface RequestBody {
   nomeDestinatario?: string;
 }
 
-/** I 3 possibili scenari di risposta */
-type Scenario = "ERRORE" | "SEMI_CORRETTA" | "PERFETTA";
+/** I 3 possibili esiti della valutazione */
+type EsitoValutazione = "Sbagliata" | "Semi-Corretta" | "Vittoria Perfetta";
 
 /* ═══════════════════════════════════════════════════════════
    HELPER — PARSING ENV
@@ -73,15 +73,21 @@ function contaKeywords(dinamica: string, keywords: string[]): number {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   TEMPLATE EMAIL — Base condivisa (wrapper HTML)
+   TEMPLATE EMAIL — Lettore (singola email fissa)
 ═══════════════════════════════════════════════════════════ */
 
 /**
- * Costruisce il wrapper HTML condiviso da tutti i template.
- * Stile "Quiet Luxury" teatrale: sfondo bordeaux, dettagli oro, font serif.
+ * Costruisce l'email HTML "Quiet Luxury" per il lettore.
+ * Sfondo scuro #080808, accenti bordeaux e oro, font Serif.
+ * Testo fisso indipendente dall'esito + bottone CTA.
  */
-function htmlWrapper(body: string): string {
-  return /* html */ `
+function buildEmailLettore(urlAllegato: string): {
+  subject: string;
+  html: string;
+} {
+  const subject = "🔍 La verità ti attende — Delitti Con Diletto";
+
+  const html = /* html */ `
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -89,15 +95,15 @@ function htmlWrapper(body: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Delitti Con Diletto</title>
 </head>
-<body style="margin:0;padding:0;background-color:#1a0507;font-family:Georgia,'Times New Roman',serif;">
+<body style="margin:0;padding:0;background-color:#080808;font-family:Georgia,'Times New Roman',serif;">
 
   <!-- Wrapper centrato -->
   <table role="presentation" cellpadding="0" cellspacing="0"
-    style="width:100%;max-width:620px;margin:40px auto;background-color:#390a15;border:1px solid #5a1020;border-radius:2px;">
+    style="width:100%;max-width:620px;margin:40px auto;background-color:#110607;border:1px solid #2a0a10;border-radius:2px;">
 
     <!-- Header -->
     <tr>
-      <td style="padding:36px 48px 24px;text-align:center;border-bottom:1px solid #5a1020;">
+      <td style="padding:36px 48px 24px;text-align:center;border-bottom:1px solid #2a0a10;">
         <p style="margin:0;font-family:Georgia,serif;font-size:10px;letter-spacing:0.4em;
                   text-transform:uppercase;color:#c59507;opacity:0.7;">
           Delitti Con Diletto
@@ -111,16 +117,64 @@ function htmlWrapper(body: string): string {
       </td>
     </tr>
 
-    <!-- Corpo dinamico -->
+    <!-- Corpo -->
     <tr>
       <td style="padding:40px 48px;">
-        ${body}
+
+        <!-- Icona decorativa -->
+        <p style="text-align:center;margin:0 0 28px;font-size:32px;letter-spacing:0.1em;">🎭</p>
+
+        <!-- Titolo sezione -->
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;font-size:18px;font-weight:400;
+                   letter-spacing:0.25em;text-transform:uppercase;color:#c59507;text-align:center;">
+          La Verità Ti Attende
+        </h2>
+        <div style="margin:0 auto 32px;width:60px;height:1px;background-color:#c59507;opacity:0.4;"></div>
+
+        <!-- Testo fisso -->
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.85;">
+          Caro lettore,
+        </p>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.75;">
+          Innanzitutto, grazie per il tuo impegno e per esserti messo in gioco accettando questa sfida. Analizzare i dialoghi, studiare la scena del crimine e non lasciarsi ingannare dalle apparenze richiede un notevole fiuto investigativo, e tu hai dimostrato di avere la stoffa del vero detective.
+        </p>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.75;">
+          In questa email non ti anticiperò nulla. Non ti dirò se il tuo intuito ha fatto centro o se, al contrario, la mente criminale che si cela dietro questo omicidio è riuscita a beffarti con i suoi abili depistaggi.
+        </p>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.75;">
+          Per scoprire come sono andate veramente le cose, ti invito a scaricare l'ultimo capitolo ufficiale con la vera soluzione del caso svelata dal Commissario Manganello. Leggilo d'un fiato e confronta la realtà dei fatti con la tua ipotesi investigativa.
+        </p>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.75;">
+          E c'è di più: se il tuo intuito non ha fallito e hai individuato non solo il colpevole esatto, ma anche la corretta dinamica del delitto, sarai premiato per la tua abilità. Riceverai presto un coupon speciale con uno sconto del 30% sull'acquisto del prossimo libro della collana.
+        </p>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.75;">
+          Il sipario sta per calare definitivamente. Clicca sul pulsante qui sotto e scopri la verità!
+        </p>
+        <p style="margin:0 0 36px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.85;">
+          A presto per una nuova indagine.
+        </p>
+
+        <!-- CTA Button -->
+        <div style="text-align:center;margin:0 0 8px;">
+          <a href="${urlAllegato}"
+            style="display:inline-block;padding:16px 40px;font-family:Georgia,serif;
+                   font-size:13px;letter-spacing:0.2em;text-transform:uppercase;
+                   color:#1a0507;background-color:#f6bb09;text-decoration:none;
+                   border-radius:2px;font-weight:700;">
+            Scarica l'ultimo capitolo
+          </a>
+        </div>
+        <p style="text-align:center;margin:16px 0 0;font-size:10px;letter-spacing:0.2em;
+                  text-transform:uppercase;color:#fef8e6;opacity:0.3;">
+          — il sipario cala, la verità si svela —
+        </p>
+
       </td>
     </tr>
 
     <!-- Footer -->
     <tr>
-      <td style="padding:24px 48px 36px;text-align:center;border-top:1px solid #5a1020;">
+      <td style="padding:24px 48px 36px;text-align:center;border-top:1px solid #2a0a10;">
         <div style="margin:0 auto 16px;width:80px;height:1px;background:linear-gradient(to right,transparent,#c59507,transparent);"></div>
         <p style="margin:0;font-family:Georgia,serif;font-size:10px;letter-spacing:0.25em;
                   text-transform:uppercase;color:#fef8e6;opacity:0.25;">
@@ -132,184 +186,62 @@ function htmlWrapper(body: string): string {
   </table>
 </body>
 </html>`;
+
+  return { subject, html };
 }
 
 /* ═══════════════════════════════════════════════════════════
-   TEMPLATE EMAIL — CASO A: Risposta Sbagliata
+   TEMPLATE EMAIL — Report Segreto per Amministratore
 ═══════════════════════════════════════════════════════════ */
 
-function emailCasoA(nome: string, urlCapitolo: string): { subject: string; html: string } {
-  const subject = "🔍 Il caso è ancora aperto — Delitti Con Diletto";
-
-  const body = /* html */ `
-    <!-- Icona decorativa -->
-    <p style="text-align:center;margin:0 0 28px;font-size:32px;letter-spacing:0.1em;">🔎</p>
-
-    <!-- Titolo sezione -->
-    <h2 style="margin:0 0 8px;font-family:Georgia,serif;font-size:18px;font-weight:400;
-               letter-spacing:0.25em;text-transform:uppercase;color:#c59507;text-align:center;">
-      L'Indagine è ancora aperta
-    </h2>
-    <div style="margin:0 auto 32px;width:60px;height:1px;background-color:#c59507;opacity:0.4;"></div>
-
-    <!-- Testo -->
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.8;">
-      Gentile <strong style="color:#fef8e6;">${nome}</strong>,
-    </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      L'ombra dell'assassino è ancora là fuori, tra i corridoi del castello. La tua accusa ha puntato nella 
-      direzione sbagliata, e il vero colpevole si è eclissato nell'oscurità, ridendo sotto i baffi.
-    </p>
-    <p style="margin:0 0 32px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Non scoraggiarti, detective. Ogni grande investigatore ha segnato il passo prima di trovare la verità. 
-      Rileggi l'ultimo capitolo con occhi nuovi: il Dragone custodisce ancora i suoi segreti.
-    </p>
-
-    <!-- CTA -->
-    <div style="text-align:center;margin:40px 0 8px;">
-      <a href="${urlCapitolo}"
-        style="display:inline-block;padding:14px 36px;font-family:Georgia,serif;
-               font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
-               color:#1a0507;background-color:#c59507;text-decoration:none;
-               border-radius:1px;">
-        Rileggi l'Ultimo Capitolo
-      </a>
-    </div>
-    <p style="text-align:center;margin:16px 0 0;font-size:10px;letter-spacing:0.2em;
-              text-transform:uppercase;color:#fef8e6;opacity:0.3;">
-      — la verità è lì, nascosta tra le righe —
-    </p>
-  `;
-
-  return { subject, html: htmlWrapper(body) };
-}
-
-/* ═══════════════════════════════════════════════════════════
-   TEMPLATE EMAIL — CASO B: Risposta Semi-Corretta
-═══════════════════════════════════════════════════════════ */
-
-function emailCasoB(nome: string, urlCapitolo: string): { subject: string; html: string } {
-  const subject = "🕯️ L'istinto giusto, la nebbia ancora fitta — Delitti Con Diletto";
-
-  const body = /* html */ `
-    <!-- Icona decorativa -->
-    <p style="text-align:center;margin:0 0 28px;font-size:32px;letter-spacing:0.1em;">🕯️</p>
-
-    <!-- Titolo sezione -->
-    <h2 style="margin:0 0 8px;font-family:Georgia,serif;font-size:18px;font-weight:400;
-               letter-spacing:0.25em;text-transform:uppercase;color:#c59507;text-align:center;">
-      Ci sei quasi, Detective
-    </h2>
-    <div style="margin:0 auto 32px;width:60px;height:1px;background-color:#c59507;opacity:0.4;"></div>
-
-    <!-- Testo -->
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.8;">
-      Gentile <strong style="color:#fef8e6;">${nome}</strong>,
-    </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Il tuo istinto investigativo ha colpito nel segno: i colpevoli che hai indicato sono quelli giusti. 
-      La tua sensibilità narrativa ti ha portato sulla pista corretta.
-    </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Eppure la tua ricostruzione dei fatti rimane <em style="color:#c59507;">nebulosa</em>. 
-      Hai trovato i volti della colpa, ma la dinamica del delitto, i moventi, i dettagli che 
-      incastrano definitivamente ogni pezzo — quelli rimangono ancora nell'ombra.
-    </p>
-    <p style="margin:0 0 32px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Rileggi l'ultimo capitolo. Questa volta cerca il <em style="color:#c59507;">come</em>, non solo il <em style="color:#c59507;">chi</em>.
-    </p>
-
-    <!-- CTA -->
-    <div style="text-align:center;margin:40px 0 8px;">
-      <a href="${urlCapitolo}"
-        style="display:inline-block;padding:14px 36px;font-family:Georgia,serif;
-               font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
-               color:#1a0507;background-color:#c59507;text-decoration:none;
-               border-radius:1px;">
-        Rileggi l'Ultimo Capitolo
-      </a>
-    </div>
-    <p style="text-align:center;margin:16px 0 0;font-size:10px;letter-spacing:0.2em;
-              text-transform:uppercase;color:#fef8e6;opacity:0.3;">
-      — la nebbia si dirada per chi cerca davvero —
-    </p>
-  `;
-
-  return { subject, html: htmlWrapper(body) };
-}
-
-/* ═══════════════════════════════════════════════════════════
-   TEMPLATE EMAIL — CASO C: Risposta Perfetta
-═══════════════════════════════════════════════════════════ */
-
-function emailCasoC(
-  nome: string,
-  urlCapitolo: string,
-  codiceSconto: string
+/**
+ * Costruisce l'email di report interno da inviare all'amministratore.
+ * Contiene l'esito della valutazione, i sospettati indicati e la dinamica.
+ */
+function buildEmailReport(
+  emailLettore: string,
+  esito: EsitoValutazione,
+  sospettati: string[],
+  dinamica: string
 ): { subject: string; html: string } {
-  const subject = "🏆 Caso risolto — Hai sconfitto il Dragone!";
+  const subject = `📋 Report Indagine — ${esito}`;
 
-  const body = /* html */ `
-    <!-- Icona decorativa -->
-    <p style="text-align:center;margin:0 0 28px;font-size:32px;letter-spacing:0.1em;">🐉</p>
+  const html = /* html */ `
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Indagine</title>
+</head>
+<body style="margin:0;padding:0;background-color:#080808;font-family:Georgia,'Times New Roman',serif;">
+  <table role="presentation" cellpadding="0" cellspacing="0"
+    style="width:100%;max-width:620px;margin:40px auto;background-color:#110607;border:1px solid #2a0a10;border-radius:2px;">
+    <tr>
+      <td style="padding:36px 48px;">
+        <h1 style="margin:0 0 24px;font-family:Georgia,serif;font-size:20px;font-weight:400;
+                   letter-spacing:0.15em;color:#c59507;">
+          Nuova Indagine Ricevuta!
+        </h1>
+        <p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#fef8e6;opacity:0.85;">
+          <strong style="color:#c59507;">Lettore:</strong> ${emailLettore}
+        </p>
+        <p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#fef8e6;opacity:0.85;">
+          <strong style="color:#c59507;">Esito Valutazione Sistema:</strong> ${esito}
+        </p>
+        <p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#fef8e6;opacity:0.85;">
+          <strong style="color:#c59507;">Sospettati indicati:</strong> ${JSON.stringify(sospettati)}
+        </p>
+        <p style="margin:0;font-size:15px;line-height:1.8;color:#fef8e6;opacity:0.85;">
+          <strong style="color:#c59507;">Dinamica inserita:</strong> ${dinamica || "<em>Nessuna dinamica fornita</em>"}
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 
-    <!-- Titolo sezione -->
-    <h2 style="margin:0 0 8px;font-family:Georgia,serif;font-size:18px;font-weight:400;
-               letter-spacing:0.25em;text-transform:uppercase;color:#c59507;text-align:center;">
-      Caso Risolto — Bravo Detective!
-    </h2>
-    <div style="margin:0 auto 32px;width:60px;height:1px;background-color:#c59507;opacity:0.4;"></div>
-
-    <!-- Testo -->
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.8;">
-      Gentile <strong style="color:#fef8e6;">${nome}</strong>,
-    </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Eccezionale. Il Dragone è stato sconfitto. La tua mente analitica ha squarciato il velo del mistero 
-      e ricostruito il delitto con una precisione che lascia senza parole.
-    </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Hai identificato i colpevoli <em style="color:#c59507;">e</em> hai compreso la dinamica esatta 
-      del delitto — i moventi, i dettagli, la catena di eventi. Sei un detective di razza.
-    </p>
-    <p style="margin:0 0 40px;font-size:15px;line-height:1.9;color:#fef8e6;opacity:0.7;">
-      Come segno del nostro rispetto per il tuo ingegno, ti offriamo un regalo esclusivo.
-    </p>
-
-    <!-- Riquadro codice sconto -->
-    <div style="background-color:#1a0507;border:1px solid #c59507;border-radius:2px;
-                padding:28px;text-align:center;margin:0 0 40px;">
-      <p style="margin:0 0 10px;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;
-                color:#c59507;opacity:0.7;">
-        Il tuo codice sconto esclusivo
-      </p>
-      <p style="margin:0;font-family:Georgia,serif;font-size:28px;font-weight:400;
-                letter-spacing:0.3em;text-transform:uppercase;color:#f6bb09;">
-        ${codiceSconto}
-      </p>
-      <p style="margin:10px 0 0;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
-                color:#fef8e6;opacity:0.35;">
-        — da usare sul nostro sito —
-      </p>
-    </div>
-
-    <!-- CTA -->
-    <div style="text-align:center;margin:0 0 8px;">
-      <a href="${urlCapitolo}"
-        style="display:inline-block;padding:14px 36px;font-family:Georgia,serif;
-               font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
-               color:#1a0507;background-color:#c59507;text-decoration:none;
-               border-radius:1px;">
-        Scopri l'Ultimo Capitolo
-      </a>
-    </div>
-    <p style="text-align:center;margin:16px 0 0;font-size:10px;letter-spacing:0.2em;
-              text-transform:uppercase;color:#fef8e6;opacity:0.3;">
-      — il Dragone è caduto, il detective è immortale —
-    </p>
-  `;
-
-  return { subject, html: htmlWrapper(body) };
+  return { subject, html };
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -342,7 +274,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     sospettatiSelezionati,
     dinamica,
     emailDestinatario,
-    nomeDestinatario = "Detective",
   } = body;
 
   /* ── 2. Validazione campi obbligatori ── */
@@ -356,15 +287,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   /* ── 3. Lettura variabili d'ambiente ── */
   let soluzione: string[];
   let keywords: string[];
-  let urlCapitolo: string;
-  let codiceSconto: string;
+  let urlAllegato: string;
   let emailFrom: string;
 
   try {
     soluzione = envToArray("SOLUZIONE_DELITTO_DRAGONE");
     keywords = envToArray("KEYWORDS_DRAGONE");
-    urlCapitolo = envString("URL_ULTIMO_CAPITOLO_DRAGONE");
-    codiceSconto = envString("CODICE_SCONTO_VITTORIA");
+    urlAllegato = envString("URL_ALLEGATO_DRAGONE");
     emailFrom = envString("EMAIL_FROM");
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Errore ENV";
@@ -377,68 +306,74 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   /* ── 5. FASE 2 — Keyword matching sulla dinamica (solo se colpevoli esatti) ── */
   const SOGLIA_PERFETTA = 3; // numero minimo di keyword per la vittoria
-  let scenario: Scenario;
+  let esito: EsitoValutazione;
   let keywordsContate = 0;
 
   if (!colpevoliEsatti) {
-    // CASO A — sospettati sbagliati
-    scenario = "ERRORE";
+    // Sospettati sbagliati
+    esito = "Sbagliata";
   } else {
     keywordsContate = contaKeywords(dinamica ?? "", keywords);
-    scenario = keywordsContate >= SOGLIA_PERFETTA ? "PERFETTA" : "SEMI_CORRETTA";
+    esito = keywordsContate >= SOGLIA_PERFETTA ? "Vittoria Perfetta" : "Semi-Corretta";
   }
 
-  /* ── 6. Selezione template email in base allo scenario ── */
-  let emailPayload: { subject: string; html: string };
+  /* ── 6. Invio email al LETTORE (testo fisso + bottone) ── */
+  const emailLettore = buildEmailLettore(urlAllegato);
 
-  switch (scenario) {
-    case "ERRORE":
-      emailPayload = emailCasoA(nomeDestinatario, urlCapitolo);
-      break;
-    case "SEMI_CORRETTA":
-      emailPayload = emailCasoB(nomeDestinatario, urlCapitolo);
-      break;
-    case "PERFETTA":
-      emailPayload = emailCasoC(nomeDestinatario, urlCapitolo, codiceSconto);
-      break;
-  }
-
-  /* ── 7. Invio email tramite Resend ── */
   try {
     const { error: resendError } = await resend.emails.send({
       from: emailFrom,
       to: [emailDestinatario],
-      subject: emailPayload.subject,
-      html: emailPayload.html,
-      // [MODIFICA] reply_to statico: le eventuali risposte del lettore
-      // arrivano direttamente alla casella privata dell'autore,
-      // senza esporre l'indirizzo mittente configurato via ENV.
+      subject: emailLettore.subject,
+      html: emailLettore.html,
       replyTo: "delitticondiletto@gmail.com",
     });
 
     if (resendError) {
-      console.error("[verifica-delitto] Resend error:", resendError);
+      console.error("[verifica-delitto] Resend error (lettore):", resendError);
       return NextResponse.json(
-        { errore: "Impossibile inviare l'email. Riprova più tardi." },
+        { errore: "Impossibile inviare l'email al lettore. Riprova più tardi." },
         { status: 502 }
       );
     }
   } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : "Errore invio email";
-    console.error("[verifica-delitto] Exception:", msg);
+    const msg = e instanceof Error ? e.message : "Errore invio email lettore";
+    console.error("[verifica-delitto] Exception (lettore):", msg);
     return NextResponse.json({ errore: msg }, { status: 500 });
+  }
+
+  /* ── 7. Invio email di REPORT all'amministratore ── */
+  const emailReport = buildEmailReport(
+    emailDestinatario,
+    esito,
+    sospettatiSelezionati,
+    dinamica ?? ""
+  );
+
+  try {
+    const { error: reportError } = await resend.emails.send({
+      from: emailFrom,
+      to: ["delitticondiletto@gmail.com"],
+      subject: emailReport.subject,
+      html: emailReport.html,
+    });
+
+    if (reportError) {
+      // Log ma non blocca la risposta: l'email al lettore è già partita
+      console.error("[verifica-delitto] Resend error (report):", reportError);
+    }
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : "Errore invio report";
+    console.error("[verifica-delitto] Exception (report):", msg);
+    // Non blocca: l'email al lettore è già stata inviata con successo
   }
 
   /* ── 8. Risposta al client ── */
   return NextResponse.json(
     {
-      scenario,          // "ERRORE" | "SEMI_CORRETTA" | "PERFETTA"
+      esito,             // "Sbagliata" | "Semi-Corretta" | "Vittoria Perfetta"
       keywordsContate,   // utile per debug
-      messaggio: {
-        ERRORE: "Accusa sbagliata. Email inviata con il link all'ultimo capitolo.",
-        SEMI_CORRETTA: "Colpevoli corretti, dinamica povera. Email di congratulazioni parziali inviata.",
-        PERFETTA: "Risposta perfetta! Email con codice sconto inviata.",
-      }[scenario],
+      messaggio: "Email inviata con successo. Controlla la tua casella di posta.",
     },
     { status: 200 }
   );
