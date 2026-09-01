@@ -293,7 +293,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     soluzione = envToArray("SOLUZIONE_DELITTO_DRAGONE");
     keywords = envToArray("KEYWORDS_DRAGONE");
-    urlAllegato = envString("URL_ALLEGATO_DRAGONE");
+    urlAllegato = process.env.URL_ALLEGATO_DRAGONE || envString("URL_ULTIMO_CAPITOLO_DRAGONE");
     emailFrom = envString("EMAIL_FROM");
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Errore ENV";
