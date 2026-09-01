@@ -14,6 +14,7 @@ import { Cinzel, Poppins } from "next/font/google";
 import "./globals.css";
 import ThematicNavbar from "@/components/ThematicNavbar";
 import Footer from "@/components/Footer";
+import IubendaBanner from "@/components/IubendaBanner";
 
 /* ── Font: Cinzel (Serif — titoli eleganti e teatrali) ────── */
 const cinzel = Cinzel({
@@ -85,6 +86,9 @@ export default function RootLayout({
 
         {/* Footer globale — persiste su tutte le pagine */}
         <Footer />
+
+        {/* Banner cookie Iubenda — iniettato dopo l'interazione (afterInteractive) */}
+        <IubendaBanner />
       </body>
     </html>
   );
