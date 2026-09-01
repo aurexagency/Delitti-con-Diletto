@@ -357,17 +357,20 @@ function LockScreen({ onUnlocked }: LockScreenProps) {
                 className={`
                   font-serif text-lg tracking-widest uppercase
                   transition-all duration-300
-                  ${isActive ? "text-oro-lusso-300 opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}
+                  ${isActive ? "text-[#f6bb09] font-bold opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}
                 `}
               >
                 {isActive ? "•" : ""}
               </span>
-              {/* Linea base — slot */}
+              {/* Linea base — slot (marcata, spessa, oro) */}
               <span
                 className={`
-                  absolute bottom-0 left-0 right-0 h-px transition-all duration-300
-                  ${isActive ? "bg-oro-lusso-400" : "bg-oro-lusso-700/40"}
-                  ${i === currentIndex ? "bg-oro-lusso-500 shadow-[0_0_6px_rgba(246,187,9,0.5)]" : ""}
+                  absolute bottom-0 left-0 right-0 transition-all duration-300
+                  ${isActive
+                    ? "h-[3px] bg-[#f6bb09] shadow-[0_0_8px_rgba(246,187,9,0.7)]"
+                    : "h-[2px] bg-[#f6bb09]/40"
+                  }
+                  ${i === currentIndex ? "h-[3px] bg-[#f6bb09] shadow-[0_0_10px_rgba(246,187,9,0.9)]" : ""}
                 `}
               />
             </div>
@@ -623,7 +626,7 @@ function InvestigationForm() {
             <h2 className="font-serif text-3xl md:text-4xl font-light tracking-widest text-oro-lusso-100 uppercase">
               Spiega la Dinamica del Delitto
             </h2>
-            <p className="font-sans text-xs text-teatro-bordeaux-300 tracking-[0.2em] uppercase">
+            <p className="font-sans text-xs text-[#f6bb09] font-bold tracking-[0.2em] uppercase">
               Cosa ha tradito il colpevole?
             </p>
           </div>
@@ -662,7 +665,7 @@ function InvestigationForm() {
             <h2 className="font-serif text-3xl md:text-4xl font-light tracking-widest text-oro-lusso-100 uppercase">
               Dove Recapitare il Verdetto
             </h2>
-            <p className="font-sans text-xs text-teatro-bordeaux-300 tracking-[0.2em] uppercase">
+            <p className="font-sans text-xs text-[#f6bb09] font-bold tracking-[0.2em] uppercase">
               Riceverai il responso via email
             </p>
           </div>
@@ -672,9 +675,9 @@ function InvestigationForm() {
             <div className="relative group">
               <label
                 htmlFor="nome-detective"
-                className="block font-sans text-[10px] uppercase tracking-[0.25em] text-teatro-bordeaux-400/70 mb-2"
+                className="block font-sans text-[10px] uppercase tracking-[0.25em] text-[#f6bb09] font-bold mb-2"
               >
-                Il tuo Nome <span className="opacity-40">(opzionale)</span>
+                Il tuo Nome <span className="opacity-60">(opzionale)</span>
               </label>
               <input
                 id="nome-detective"
@@ -703,10 +706,10 @@ function InvestigationForm() {
             <div className="relative group">
               <label
                 htmlFor="email-detective"
-                className="block font-sans text-[10px] uppercase tracking-[0.25em] text-teatro-bordeaux-400/70 mb-2"
+                className="block font-sans text-[10px] uppercase tracking-[0.25em] text-[#f6bb09] font-bold mb-2"
               >
                 La tua Email{" "}
-                <span className="text-oro-lusso-600/60">(dove riceverai il verdetto)</span>
+                <span className="text-[#f6bb09]/70">(dove riceverai il verdetto)</span>
               </label>
               <input
                 id="email-detective"

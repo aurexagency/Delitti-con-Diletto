@@ -1,5 +1,6 @@
 import Image from "next/image";
 import InvestigazioneForm from "@/components/InvestigazioneForm";
+import SinossiModal from "@/components/SinossiModal";
 
 export const metadata = {
   title: "Il Delitto del Dragone — Delitti con Diletto",
@@ -22,7 +23,7 @@ export default function IlDelittoDelDragonePage() {
         <div className="absolute right-6 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-oro-lusso-800/20 to-transparent hidden lg:block" />
 
         {/* Colonna copertina */}
-        <div className="relative z-10 flex-1 flex items-center justify-center md:justify-end py-24 px-8 md:px-16 lg:pr-20">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center md:items-end py-24 px-8 md:px-16 lg:pr-20 gap-6">
           <div className="relative group">
             {/* Alone dorato al hover */}
             <div className="absolute -inset-4 bg-oro-lusso-500/5 rounded-sm blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
@@ -45,6 +46,32 @@ export default function IlDelittoDelDragonePage() {
               />
             </div>
           </div>
+
+          {/* Bottone Sinossi — sotto la copertina */}
+          <SinossiModal>
+            <p>
+              La sfarzosa inaugurazione di un ristorante di lusso si tinge di sangue quando Gustavo Benelli,
+              imprenditore consumato dai vizi e da oscuri debiti, viene trafitto a morte da un misterioso
+              killer armato di spada tradizionale cinese.
+            </p>
+            <p>
+              L&apos;assassino svanisce nel buio, lasciando dietro di sé solo l&apos;emblema di un dragone e un
+              enigmatico motto in latino:{' '}
+              <span className="font-serif italic text-[#f6bb09] text-lg tracking-wide px-1">
+                &quot;Ubi Heroes Audent&quot;
+              </span>.
+            </p>
+            <p>
+              A districare questa complessa tela di inganni e false piste orientali saranno il brillante
+              Commissario Manganello e il suo empatico braccio destro, l&apos;agente Diomajuta.
+              Ma non saranno soli.
+            </p>
+            <p className="text-[#fef8e6]/90 font-medium tracking-wide">
+              Questo non è un semplice romanzo, è un&apos;indagine interattiva: la narrazione si
+              interromperà al culmine della tensione. Spetterà a te, lettore, analizzare gli indizi,
+              rompere la quarta parete e accusare il colpevole per sbloccare l&apos;ultimo, decisivo capitolo.
+            </p>
+          </SinossiModal>
         </div>
 
         {/* Colonna testo */}
@@ -72,7 +99,7 @@ export default function IlDelittoDelDragonePage() {
           {/* Tagline */}
           <p className="font-sans text-base text-teatro-bordeaux-200/80 leading-relaxed max-w-md font-light mb-12">
             Una cena di gala finita in tragedia. Il colpevole si nasconde tra gli invitati.<br />
-            Scopri l'assassino!
+            Scopri l&apos;assassino!
           </p>
 
           {/* CTA / freccia scroll */}
@@ -91,69 +118,6 @@ export default function IlDelittoDelDragonePage() {
             <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
-      </section>
-
-      {/* ── SEZIONE DESCRIZIONE ───────────────────────────────────── */}
-      <section className="w-full max-w-3xl mx-auto px-6 py-24">
-
-        {/* Header sezione */}
-        <div className="flex items-center gap-6 mb-14">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-teatro-bordeaux-700/50 to-transparent" />
-          <span className="font-serif text-xs tracking-[0.35em] text-teatro-bordeaux-400 uppercase">
-            Sinossi
-          </span>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-teatro-bordeaux-700/50 to-transparent" />
-        </div>
-
-        {/* Card descrizione */}
-        <div className="relative p-12 md:p-16 lg:p-20 border border-teatro-bordeaux-800/40 bg-gradient-to-b from-transparent to-teatro-bordeaux-950/40 rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-
-          {/* Angoli decorativi */}
-          <span className="absolute top-4 left-4 w-5 h-5 border-t border-l border-oro-lusso-700/40 pointer-events-none" />
-          <span className="absolute top-4 right-4 w-5 h-5 border-t border-r border-oro-lusso-700/40 pointer-events-none" />
-          <span className="absolute bottom-4 left-4 w-5 h-5 border-b border-l border-oro-lusso-700/40 pointer-events-none" />
-          <span className="absolute bottom-4 right-4 w-5 h-5 border-b border-r border-oro-lusso-700/40 pointer-events-none" />
-
-          {/* Virgolette decorative alte */}
-          <div className="font-serif text-7xl text-oro-lusso-800/20 leading-none mb-8 select-none">&ldquo;</div>
-
-          <div className="space-y-8 font-sans text-base md:text-lg text-teatro-bordeaux-200/85 leading-[2] font-light">
-            <p>
-              La sfarzosa inaugurazione di un ristorante di lusso si tinge di sangue quando Gustavo Benelli,
-              imprenditore consumato dai vizi e da oscuri debiti, viene trafitto a morte da un misterioso
-              killer armato di spada tradizionale cinese.
-            </p>
-            
-            <p>
-              L&apos;assassino svanisce nel buio, lasciando dietro di sé solo l&apos;emblema di un dragone e un
-              enigmatico motto in latino:{' '}
-              <span className="font-serif italic text-oro-lusso-400 text-xl md:text-2xl tracking-wide px-1">
-                &quot;Ubi Heroes Audent&quot;
-              </span>.
-            </p>
-            
-            <p>
-              A districare questa complessa tela di inganni e false piste orientali saranno il brillante
-              Commissario Manganello e il suo empatico braccio destro, l&apos;agente Diomajuta.
-              Ma non saranno soli.
-            </p>
-
-            {/* Separatore elegante per l'ultima parte */}
-            <div className="flex items-center gap-4 py-4">
-               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-oro-lusso-700/30 to-transparent" />
-            </div>
-
-            <p className="text-oro-lusso-200/95 font-medium tracking-wide">
-              Questo non è un semplice romanzo, è un&apos;indagine interattiva: la narrazione si
-              interromperà al culmine della tensione. Spetterà a te, lettore, analizzare gli indizi,
-              rompere la quarta parete e accusare il colpevole per sbloccare l&apos;ultimo, decisivo capitolo.
-            </p>
-          </div>
-
-          {/* Virgolette decorative basse */}
-          <div className="font-serif text-7xl text-oro-lusso-800/20 leading-none mt-8 text-right select-none">&rdquo;</div>
-        </div>
-
       </section>
 
       {/* ── MODULO INVESTIGAZIONE ────────────────────────────────── */}
