@@ -300,8 +300,8 @@ function LockScreen({ onUnlocked }: LockScreenProps) {
       key="lock"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="w-full max-w-2xl mx-auto px-6 py-20 flex flex-col items-center text-center gap-10"
       onClick={() => inputRef.current?.focus()}
     >
@@ -414,6 +414,34 @@ function InvestigationForm() {
   const [isSubmitting,       setIsSubmitting]       = useState(false);
   const [isSuccess,          setIsSuccess]          = useState(false);
 
+  const accusaRef = useRef<HTMLDivElement>(null);
+
+  // Quando il form si sblocca e viene montato, scorre automaticamente su "Accusa"
+  useEffect(() => {
+    const scrollToAccusa = () => {
+      const el = accusaRef.current;
+      if (!el) return;
+
+      const isDesktop = window.innerWidth >= 768;
+      // Su desktop consideriamo l'ingombro della spada (~110px) per posizionare Accusa subito sotto
+      const offset = isDesktop ? 130 : 24;
+      const rect = el.getBoundingClientRect();
+      const targetY = Math.max(0, rect.top + window.scrollY - offset);
+
+      window.scrollTo({
+        top: targetY,
+        behavior: "smooth",
+      });
+    };
+
+    // RAF + breve ritardo per garantire che il layout post-sblocco sia completamente calcolato
+    const rafId = requestAnimationFrame(() => {
+      setTimeout(scrollToAccusa, 60);
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
   const toggleSospettato = (id: string) => {
     setSelezionati((prev) =>
       prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
@@ -516,29 +544,19 @@ function InvestigationForm() {
   return (
     <motion.section
       key="form"
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-3xl mx-auto px-6 py-20 space-y-16"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-3xl mx-auto px-6 py-12 md:py-16 space-y-16"
     >
-      {/* Badge sblocco avvenuto */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.6 }}
-        className="flex items-center justify-center gap-4"
-      >
-        <span className="block h-px w-12 bg-oro-lusso-500/40" />
-        <span className="font-sans text-[10px] tracking-[0.4em] uppercase text-oro-lusso-500/70">
-          Lucchetto aperto — Indagine sbloccata
-        </span>
-        <span className="block h-px w-12 bg-oro-lusso-500/40" />
-      </motion.div>
-
       <form onSubmit={handleSubmit} noValidate className="space-y-16">
 
-        {/* ── Divisore ── */}
-        <div className="flex items-center gap-6">
+        {/* ── Divisore Accusa (Punto di atterraggio scroll post-sblocco) ── */}
+        <div
+          ref={accusaRef}
+          id="sezione-accusa"
+          className="flex items-center gap-6 scroll-mt-6 md:scroll-mt-32"
+        >
           <div className="flex-1 h-px bg-gradient-to-r from-transparent via-oro-lusso-700/50 to-transparent" />
           <span className="font-serif text-oro-lusso-600 text-sm tracking-[0.3em] uppercase">
             Accusa
